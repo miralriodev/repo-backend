@@ -15,7 +15,7 @@ const server = http.createServer(app);
 const io = socketIo(server, {
   cors: {
     origin: process.env.NODE_ENV === 'production' 
-      ? 'https://tu-dominio-de-produccion.com' 
+      ? ['http://vanima.digital', 'https://vanima.digital', 'http://137.184.237.210'] 
       : 'http://localhost:4200',
     methods: ['GET', 'POST'],
     credentials: true
@@ -25,7 +25,7 @@ const io = socketIo(server, {
 // Middleware
 app.use(cors({
   origin: process.env.NODE_ENV === 'production' 
-    ? 'https://tu-dominio-de-produccion.com' 
+    ? ['http://vanima.digital', 'https://vanima.digital', 'http://137.184.237.210']
     : 'http://localhost:4200',
   credentials: true
 }));
@@ -147,6 +147,7 @@ async function startServer() {
     server.listen(PORT, () => {
       console.log(`🚀 Servidor corriendo en el puerto ${PORT}`);
       console.log(`📡 API disponible en http://localhost:${PORT}/api`);
+      console.log(`📡 API disponible en https://vanima.digital/api (a través de Nginx)`);
     });
   } else {
     console.error('❌ No se pudo iniciar el servidor debido a problemas de conexión con la base de datos');
